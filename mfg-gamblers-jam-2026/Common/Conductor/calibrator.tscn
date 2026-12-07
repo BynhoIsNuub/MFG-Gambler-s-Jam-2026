@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://h3ctt7td6g7l"]
+
+[ext_resource type="Script" uid="uid://bpxeaaaijnkgb" path="res://Common/Conductor/calibrator.gd" id="1_ffymg"]
+[ext_resource type="Shader" uid="uid://b3f0lstn4sjqj" path="res://Assets/Shaders/UIShaderScroll.gdshader" id="1_gdrcy"]
+[ext_resource type="Texture2D" uid="uid://b1qkg8mvpeqlt" path="res://Common/Conductor/Assets/Calibrator/placeholderlightblue.png" id="2_ffymg"]
+[ext_resource type="Theme" uid="uid://dbkj0nqdwn3fh" path="res://Common/Fonts/DEFAULT_THEME.tres" id="5_803bg"]
+[ext_resource type="PackedScene" uid="uid://drr6uwru00bxw" path="res://Common/Conductor/Visualizer/beat_visualizer.tscn" id="6_8ev4q"]
+[ext_resource type="FontFile" uid="uid://b1cgeqxoe5hou" path="res://Common/Fonts/04B_03__.TTF" id="6_o3dfd"]
+[ext_resource type="AudioStream" uid="uid://cka0e3vggoju4" path="res://Common/Conductor/SFX/calibrate.mp3" id="6_v44g3"]
+[ext_resource type="Script" uid="uid://bd41e3jtlafk2" path="res://Common/Conductor/conductor.gd" id="7_o3dfd"]
+[ext_resource type="AudioStream" uid="uid://bd1c1eto7dn8j" path="res://Common/Conductor/SFX/hit.wav" id="9_8ev4q"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3cylq"]
+shader = ExtResource("1_gdrcy")
+shader_parameter/speed = Vector2(0.1, 0.1)
+
+[sub_resource type="Theme" id="Theme_8ev4q"]
+default_font = ExtResource("6_o3dfd")
+default_font_size = 8
+
+[sub_resource type="Theme" id="Theme_o3dfd"]
+default_font = ExtResource("6_o3dfd")
+default_font_size = 8
+
+[node name="Calibrator" type="Node2D" unique_id=161675996]
+script = ExtResource("1_ffymg")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=991875726]
+material = SubResource("ShaderMaterial_3cylq")
+offset_right = 320.0
+offset_bottom = 180.0
+texture = ExtResource("2_ffymg")
+stretch_mode = 1
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=1596089337]
+offset_left = -128.0
+offset_top = -12.0
+offset_right = 448.0
+offset_bottom = 48.0
+color = Color(0.21, 0.139475, 0.0735, 0.7058824)
+
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=1567426198]
+offset_left = -128.0
+offset_top = 117.0
+offset_right = 448.0
+offset_bottom = 184.0
+color = Color(0.21, 0.139475, 0.0735, 0.7058824)
+
+[node name="Info1" type="RichTextLabel" parent="." unique_id=1795351740]
+clip_contents = false
+offset_right = 320.0
+offset_bottom = 24.0
+size_flags_horizontal = 4
+theme = ExtResource("5_803bg")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center] Press Z or U to start calibrating!"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Info1" unique_id=1164669959]
+clip_contents = false
+layout_mode = 0
+offset_top = 16.0
+offset_right = 320.0
+offset_bottom = 37.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_8ev4q")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]Press every time the moon shines ( Fourth Beat )"
+
+[node name="LatencyText" type="RichTextLabel" parent="." unique_id=265051029]
+clip_contents = false
+offset_left = 48.0
+offset_top = 152.0
+offset_right = 276.0
+offset_bottom = 168.0
+size_flags_horizontal = 4
+theme = ExtResource("5_803bg")
+theme_override_colors/default_color = Color(1, 0.8039216, 0.47843137, 1)
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "[center]Your Latency : "
+
+[node name="LatencyText2" type="RichTextLabel" parent="." unique_id=1652318031]
+visible = false
+clip_contents = false
+offset_top = 95.0
+offset_right = 320.0
+offset_bottom = 111.0
+size_flags_horizontal = 4
+theme = ExtResource("5_803bg")
+theme_override_colors/default_color = Color(1, 0.8039216, 0.47843137, 1)
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "[center]YOU HIT! "
+
+[node name="Info2" type="RichTextLabel" parent="." unique_id=1213781024]
+visible = false
+clip_contents = false
+offset_top = 10.0
+offset_right = 320.0
+offset_bottom = 26.0
+size_flags_horizontal = 4
+theme = ExtResource("5_803bg")
+theme_override_colors/default_color = Color(0, 0.9128634, 0.5047962, 1)
+theme_override_colors/font_outline_color = Color(3.85046e-07, 0.28753063, 0.28936005, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "[center]Sucess!"
+
+[node name="SpaceText2" type="RichTextLabel" parent="Info2" unique_id=513217588]
+clip_contents = false
+layout_mode = 0
+offset_top = 23.0
+offset_right = 320.0
+offset_bottom = 71.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_o3dfd")
+theme_override_colors/default_color = Color(1, 0.32156864, 0.45882353, 1)
+theme_override_colors/font_outline_color = Color(0.23137255, 0.09019608, 0, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "[center]If you wish to recalibreate, press X or I"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Info2" unique_id=1824472448]
+clip_contents = false
+layout_mode = 0
+offset_top = 6.0
+offset_right = 320.0
+offset_bottom = 27.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_8ev4q")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]The calibration is finished! Press Z to continue!"
+
+[node name="BeatVisualizer" parent="." unique_id=178028009 instance=ExtResource("6_8ev4q")]
+position = Vector2(160, 80)
+layout = 2
+
+[node name="Conductor" type="AudioStreamPlayer" parent="." unique_id=933194802]
+stream = ExtResource("6_v44g3")
+script = ExtResource("7_o3dfd")
+bpm = 120.0
+metadata/_custom_type_script = "uid://bd41e3jtlafk2"
+
+[node name="HitTimerLabel" type="Timer" parent="." unique_id=641604317]
+wait_time = 0.5
+one_shot = true
+
+[node name="TestTimer" type="Timer" parent="." unique_id=1735339988]
+one_shot = true
+
+[node name="OrchestraHit" type="AudioStreamPlayer" parent="." unique_id=212493353]
+stream = ExtResource("9_8ev4q")
+volume_db = -9.0
+
+[connection signal="SongEnded" from="Conductor" to="." method="_on_conductor_song_ended"]
+[connection signal="timeout" from="HitTimerLabel" to="." method="_on_timer_timeout"]

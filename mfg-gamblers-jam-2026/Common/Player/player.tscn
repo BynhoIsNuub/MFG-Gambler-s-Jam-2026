@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://clp86m6f3o0fv"]
+
+[ext_resource type="Texture2D" uid="uid://cl3ym1d4u141v" path="res://icon.svg" id="1_dnbnp"]
+[ext_resource type="Script" uid="uid://c5yba2mudt6ce" path="res://Common/Player/player.gd" id="1_hyu67"]
+
+[node name="Player" type="Node2D" unique_id=427047291]
+script = ExtResource("1_hyu67")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1174244418]
+position = Vector2(0, -16)
+scale = Vector2(0.1875, 0.25)
+texture = ExtResource("1_dnbnp")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1949132797]
+offset_left = -12.0
+offset_top = -33.0
+offset_right = 12.0
+offset_bottom = -23.0
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1227447052]
+offset_left = -1.0
+offset_top = -26.0
+offset_right = 18.0
+offset_bottom = -23.0

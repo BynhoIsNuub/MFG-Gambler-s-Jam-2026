@@ -1,0 +1,161 @@
+[gd_scene format=3 uid="uid://drr6uwru00bxw"]
+
+[ext_resource type="Script" uid="uid://cpry38ndgm3o1" path="res://Common/Conductor/Visualizer/beat_visualizer.gd" id="1_v0ldq"]
+[ext_resource type="Texture2D" uid="uid://cdmhqmy82vujq" path="res://Common/Conductor/Assets/Calibrator/beatmoon.png" id="2_fffqv"]
+[ext_resource type="Texture2D" uid="uid://dqttbkr4v8nk5" path="res://Common/Conductor/Assets/Calibrator/beatmoonblack.png" id="3_qll6b"]
+[ext_resource type="Texture2D" uid="uid://cao6wtevtg2er" path="res://Common/Conductor/Assets/Calibrator/beatballon.png" id="4_m6gut"]
+[ext_resource type="Texture2D" uid="uid://bor3esuhhom64" path="res://Common/Conductor/Assets/Calibrator/beatball.png" id="5_gyf7f"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nmsit"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fffqv")
+}],
+"loop": 1,
+"name": &"beat",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_qll6b")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_30ryo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_m6gut")
+}],
+"loop": 1,
+"name": &"beat",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_gyf7f")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="BeatVisualizer" type="Node2D" unique_id=178028009]
+script = ExtResource("1_v0ldq")
+
+[node name="Layout1" type="Node2D" parent="." unique_id=1872488496]
+visible = false
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Layout1" unique_id=799925673]
+sprite_frames = SubResource("SpriteFrames_nmsit")
+autoplay = "default"
+frame_progress = 0.38727582
+
+[node name="HitBox" type="Node2D" parent="Layout1/Sprite" unique_id=1094659132]
+
+[node name="ColorRect" type="ColorRect" parent="Layout1/Sprite/HitBox" unique_id=1183058138]
+offset_left = -8.0
+offset_top = 8.0
+offset_right = 8.0
+offset_bottom = 9.0
+color = Color(0.62352943, 0.84313726, 1, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Layout1/Sprite/HitBox" unique_id=2078672396]
+offset_left = -8.0
+offset_top = -9.0
+offset_right = 8.0
+offset_bottom = -8.0
+color = Color(0.62352943, 0.84313726, 1, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="Layout1/Sprite/HitBox" unique_id=2124432171]
+offset_left = -9.0
+offset_top = -8.0
+offset_right = -8.0
+offset_bottom = 8.0
+color = Color(0.62352943, 0.84313726, 1, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Layout1/Sprite/HitBox" unique_id=729963710]
+offset_left = 8.0
+offset_top = -8.0
+offset_right = 9.0
+offset_bottom = 8.0
+color = Color(0.62352943, 0.84313726, 1, 1)
+
+[node name="PressedLilBar" type="Node2D" parent="Layout1/Sprite" unique_id=1421158795]
+position = Vector2(0, 2)
+
+[node name="ColorRect" type="ColorRect" parent="Layout1/Sprite/PressedLilBar" unique_id=2052268676]
+offset_left = -24.0
+offset_top = 8.0
+offset_right = 24.0
+offset_bottom = 9.0
+
+[node name="ColorRect4" type="ColorRect" parent="Layout1/Sprite/PressedLilBar" unique_id=635862735]
+offset_left = -24.0
+offset_top = 10.0
+offset_right = 24.0
+offset_bottom = 11.0
+color = Color(1, 1, 1, 0.42745098)
+
+[node name="ColorRect5" type="ColorRect" parent="Layout1/Sprite/PressedLilBar" unique_id=316917026]
+offset_left = -24.0
+offset_top = 12.0
+offset_right = 24.0
+offset_bottom = 13.0
+color = Color(1, 1, 1, 0.15294118)
+
+[node name="ColorRect2" type="ColorRect" parent="Layout1/Sprite/PressedLilBar" unique_id=504839900]
+offset_left = -25.0
+offset_top = -1.0
+offset_right = -24.0
+offset_bottom = 8.0
+
+[node name="ColorRect3" type="ColorRect" parent="Layout1/Sprite/PressedLilBar" unique_id=619088555]
+offset_left = 24.0
+offset_top = -1.0
+offset_right = 25.0
+offset_bottom = 8.0
+
+[node name="Sprite2" type="AnimatedSprite2D" parent="Layout1" unique_id=1009618361]
+position = Vector2(-16, 0)
+sprite_frames = SubResource("SpriteFrames_30ryo")
+autoplay = "default"
+
+[node name="Sprite3" type="AnimatedSprite2D" parent="Layout1" unique_id=1675731485]
+position = Vector2(16, 0)
+sprite_frames = SubResource("SpriteFrames_30ryo")
+autoplay = "default"
+
+[node name="Layout2" type="Node2D" parent="." unique_id=1231012296]
+
+[node name="1Ball" type="AnimatedSprite2D" parent="Layout2" unique_id=1081175110]
+position = Vector2(-24, 0)
+sprite_frames = SubResource("SpriteFrames_30ryo")
+autoplay = "default"
+
+[node name="2Ball" type="AnimatedSprite2D" parent="Layout2" unique_id=1072765643]
+position = Vector2(-8, 0)
+sprite_frames = SubResource("SpriteFrames_30ryo")
+autoplay = "default"
+
+[node name="3Ball" type="AnimatedSprite2D" parent="Layout2" unique_id=2121758617]
+position = Vector2(8, 0)
+sprite_frames = SubResource("SpriteFrames_30ryo")
+autoplay = "default"
+
+[node name="Moon" type="AnimatedSprite2D" parent="Layout2" unique_id=654754499]
+position = Vector2(24, -1)
+sprite_frames = SubResource("SpriteFrames_nmsit")
+autoplay = "default"
+frame_progress = 0.38727582
+
+[node name="VisibleTimer" type="Timer" parent="." unique_id=1738012037]
+wait_time = 0.1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1569113409]
+
+[connection signal="timeout" from="VisibleTimer" to="." method="_on_visible_timer_timeout"]
