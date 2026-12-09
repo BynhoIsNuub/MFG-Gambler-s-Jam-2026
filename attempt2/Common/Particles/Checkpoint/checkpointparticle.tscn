@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dtao020kyew3w"]
+
+[ext_resource type="Script" uid="uid://dnm0bqapmuni4" path="res://Common/Particles/Checkpoint/checkpointparticle.gd" id="1_oecpv"]
+[ext_resource type="Texture2D" uid="uid://ydmwt150d727" path="res://Assets/checkpoint.png" id="2_q1gfq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+
+[node name="Node2D" type="CharacterBody2D" unique_id=1921014518 node_paths=PackedStringArray("sprite")]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_oecpv")
+sprite = NodePath("Checkpoint")
+spd = Vector2(0.1, -32)
+scale_delta = 4
+desapear_delta = 0.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=271898206]
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="Checkpoint" type="Sprite2D" parent="." unique_id=1957294978]
+texture = ExtResource("2_q1gfq")

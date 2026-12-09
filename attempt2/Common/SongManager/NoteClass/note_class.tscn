@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://pjb7c0bfug7t"]
+
+[ext_resource type="Script" uid="uid://cv47p852ene5s" path="res://Common/SongManager/NoteClass/note_class.gd" id="1_alcfb"]
+[ext_resource type="Texture2D" uid="uid://tmcsp2ip7e5a" path="res://Assets/SongManager/z.png" id="2_rk6e3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(14, 16)
+
+[node name="Note" type="Area2D" unique_id=170521383 groups=["Note"]]
+script = ExtResource("1_alcfb")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=628529359]
+position = Vector2(8, 0)
+texture = ExtResource("2_rk6e3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=791522470]
+position = Vector2(8, 0)
+shape = SubResource("RectangleShape2D_xrivr")
+debug_color = Color(1.2273341e-06, 0.29740196, 0.37974393, 0.41960785)

@@ -1,0 +1,540 @@
+[gd_scene format=3 uid="uid://ddyyvxbpi5fva"]
+
+[ext_resource type="Script" uid="uid://813rgd16tupv" path="res://Common/Conductor/visual_calibrator.gd" id="1_obrjf"]
+[ext_resource type="Shader" uid="uid://b3f0lstn4sjqj" path="res://Assets/Shaders/UIShaderScroll.gdshader" id="2_ap1ff"]
+[ext_resource type="Texture2D" uid="uid://b6hc415e6s65b" path="res://Common/Conductor/Assets/Calibrator/placeholderyellow.png" id="3_tjpxw"]
+[ext_resource type="Theme" uid="uid://dbkj0nqdwn3fh" path="res://Common/Fonts/DEFAULT_THEME.tres" id="5_obrjf"]
+[ext_resource type="FontFile" uid="uid://b1cgeqxoe5hou" path="res://Common/Fonts/04B_03__.TTF" id="6_eu8yd"]
+[ext_resource type="AudioStream" uid="uid://cka0e3vggoju4" path="res://Common/Conductor/SFX/calibrate.mp3" id="7_jbpaa"]
+[ext_resource type="Script" uid="uid://bd41e3jtlafk2" path="res://Common/Conductor/conductor.gd" id="8_h0rwp"]
+[ext_resource type="Script" uid="uid://bxn5ndirdfr01" path="res://Common/Conductor/visual_guy.gd" id="8_nrkiv"]
+[ext_resource type="Texture2D" uid="uid://bmbfypfekvesq" path="res://Common/Conductor/Assets/Calibrator/blackcolher2.png" id="9_obrjf"]
+[ext_resource type="Texture2D" uid="uid://csphp26goh7at" path="res://Common/Conductor/Assets/Calibrator/blackcolher1.png" id="10_eu8yd"]
+[ext_resource type="Texture2D" uid="uid://fekkhrfn6g8l" path="res://Common/Conductor/Assets/Calibrator/blackcolher4.png" id="11_jbpaa"]
+[ext_resource type="Texture2D" uid="uid://hl1txf121daj" path="res://Common/Conductor/Assets/Calibrator/blackcolher3.png" id="12_h0rwp"]
+[ext_resource type="Texture2D" uid="uid://bnp6woykpfqat" path="res://Common/Conductor/Assets/Calibrator/lateearlykeyboard.png" id="13_h0rwp"]
+[ext_resource type="Texture2D" uid="uid://bh5jv8b1lsxgn" path="res://Common/Conductor/Assets/Calibrator/nextdialoguearrow1.png" id="14_klewp"]
+[ext_resource type="FontFile" uid="uid://boivpep6hlav4" path="res://Common/Fonts/SpookyExpanded.ttf" id="14_uqea7"]
+[ext_resource type="Texture2D" uid="uid://clx2x67fhi5tt" path="res://Common/Conductor/Assets/Calibrator/nextdialoguearrow2.png" id="15_uqea7"]
+[ext_resource type="AudioStream" uid="uid://drxw2l1037db5" path="res://Common/Conductor/SFX/tutorial_proceed.wav" id="17_uqea7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_klewp"]
+shader = ExtResource("2_ap1ff")
+shader_parameter/speed = Vector2(0.2, -0.2)
+
+[sub_resource type="Theme" id="Theme_8ev4q"]
+default_font = ExtResource("6_eu8yd")
+default_font_size = 8
+
+[sub_resource type="Theme" id="Theme_o3dfd"]
+default_font = ExtResource("6_eu8yd")
+default_font_size = 8
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_klewp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_obrjf")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_eu8yd")
+}],
+"loop": 1,
+"name": &"flash",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uqea7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_jbpaa")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_h0rwp")
+}],
+"loop": 1,
+"name": &"flash",
+"speed": 5.0
+}]
+
+[sub_resource type="Theme" id="Theme_bl2k3"]
+default_font = ExtResource("14_uqea7")
+default_font_size = 10
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bl2k3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_klewp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_uqea7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[node name="VisualCalibrator" type="Node2D" unique_id=161675996]
+script = ExtResource("1_obrjf")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=991875726]
+material = SubResource("ShaderMaterial_klewp")
+offset_right = 320.0
+offset_bottom = 180.0
+texture = ExtResource("3_tjpxw")
+stretch_mode = 1
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=365883464]
+offset_left = -128.0
+offset_top = -12.0
+offset_right = 448.0
+offset_bottom = 48.0
+color = Color(0.21, 0.139475, 0.0735, 0.7058824)
+
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=1218866156]
+offset_left = -128.0
+offset_top = 117.0
+offset_right = 448.0
+offset_bottom = 184.0
+color = Color(0.21, 0.139475, 0.0735, 0.7058824)
+
+[node name="Info1" type="RichTextLabel" parent="." unique_id=1795351740]
+clip_contents = false
+offset_right = 320.0
+offset_bottom = 24.0
+size_flags_horizontal = 4
+theme = ExtResource("5_obrjf")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]Syncronize the visuals with the music!"
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="Info1" unique_id=1696186583]
+clip_contents = false
+layout_mode = 0
+offset_top = 16.0
+offset_right = 320.0
+offset_bottom = 37.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_8ev4q")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]Press Left or Right to change the MS!"
+
+[node name="RichTextLabel6" type="RichTextLabel" parent="Info1" unique_id=1135392713]
+clip_contents = false
+layout_mode = 0
+offset_top = 26.0
+offset_right = 320.0
+offset_bottom = 47.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_8ev4q")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]Z to confirm!"
+
+[node name="LatencyText2" type="RichTextLabel" parent="." unique_id=1652318031]
+visible = false
+clip_contents = false
+offset_top = 95.0
+offset_right = 320.0
+offset_bottom = 111.0
+size_flags_horizontal = 4
+theme = ExtResource("5_obrjf")
+theme_override_colors/default_color = Color(1, 0.8039216, 0.47843137, 1)
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "[center]YOU HIT! "
+
+[node name="Info2" type="RichTextLabel" parent="." unique_id=1213781024]
+visible = false
+clip_contents = false
+offset_top = 10.0
+offset_right = 320.0
+offset_bottom = 26.0
+size_flags_horizontal = 4
+theme = ExtResource("5_obrjf")
+theme_override_colors/default_color = Color(0, 0.9128634, 0.5047962, 1)
+theme_override_colors/font_outline_color = Color(3.85046e-07, 0.28753063, 0.28936005, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "[center]Sucess!"
+
+[node name="SpaceText2" type="RichTextLabel" parent="Info2" unique_id=513217588]
+clip_contents = false
+layout_mode = 0
+offset_top = 23.0
+offset_right = 320.0
+offset_bottom = 71.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_o3dfd")
+theme_override_colors/default_color = Color(1, 0.32156864, 0.45882353, 1)
+theme_override_colors/font_outline_color = Color(0.23137255, 0.09019608, 0, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "[center]If you wish to recalibreate, press X or I"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Info2" unique_id=1824472448]
+clip_contents = false
+layout_mode = 0
+offset_top = 6.0
+offset_right = 320.0
+offset_bottom = 27.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_8ev4q")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]The calibration is finished! Press Z to continue!"
+
+[node name="Conductor" type="AudioStreamPlayer" parent="." unique_id=933194802]
+stream = ExtResource("7_jbpaa")
+script = ExtResource("8_h0rwp")
+bpm = 120.0
+metadata/_custom_type_script = "uid://bd41e3jtlafk2"
+
+[node name="HitTimerLabel" type="Timer" parent="." unique_id=641604317]
+wait_time = 0.5
+one_shot = true
+
+[node name="TestTimer" type="Timer" parent="." unique_id=1735339988]
+one_shot = true
+
+[node name="VisualGuy" type="Node2D" parent="." unique_id=2137143218]
+position = Vector2(0, 14)
+script = ExtResource("8_nrkiv")
+
+[node name="LilGuy1" type="AnimatedSprite2D" parent="VisualGuy" unique_id=1125215984]
+position = Vector2(88, 67)
+sprite_frames = SubResource("SpriteFrames_klewp")
+autoplay = "default"
+
+[node name="LilGuy2" type="AnimatedSprite2D" parent="VisualGuy" unique_id=879106477]
+position = Vector2(136, 67)
+sprite_frames = SubResource("SpriteFrames_uqea7")
+autoplay = "default"
+
+[node name="LilGuy3" type="AnimatedSprite2D" parent="VisualGuy" unique_id=1635365515]
+position = Vector2(184, 67)
+sprite_frames = SubResource("SpriteFrames_klewp")
+autoplay = "default"
+
+[node name="LilGuy4" type="AnimatedSprite2D" parent="VisualGuy" unique_id=54155871]
+position = Vector2(232, 67)
+sprite_frames = SubResource("SpriteFrames_uqea7")
+autoplay = "default"
+
+[node name="LilTimer" type="Timer" parent="VisualGuy" unique_id=2117951196]
+wait_time = 0.2
+one_shot = true
+
+[node name="Lateearlykeyboard" type="Sprite2D" parent="." unique_id=1854577472]
+position = Vector2(160, 140)
+texture = ExtResource("13_h0rwp")
+
+[node name="RichTextLabel6" type="RichTextLabel" parent="Lateearlykeyboard" unique_id=422401945]
+visible = false
+clip_contents = false
+offset_left = -7.0
+offset_top = -8.0
+offset_right = 9.0
+offset_bottom = 16.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_8ev4q")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]0"
+
+[node name="RichTextLabel7" type="RichTextLabel" parent="Lateearlykeyboard" unique_id=372428877]
+visible = false
+clip_contents = false
+offset_left = 8.0
+offset_top = -8.0
+offset_right = 24.0
+offset_bottom = 16.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_8ev4q")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]10"
+
+[node name="RichTextLabel12" type="RichTextLabel" parent="Lateearlykeyboard" unique_id=1592900407]
+visible = false
+clip_contents = false
+offset_left = -24.0
+offset_top = -8.0
+offset_right = -8.0
+offset_bottom = 16.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_8ev4q")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]-10"
+
+[node name="RichTextLabel13" type="RichTextLabel" parent="Lateearlykeyboard" unique_id=224453841]
+visible = false
+clip_contents = false
+offset_left = -40.0
+offset_top = -8.0
+offset_right = -24.0
+offset_bottom = 16.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_8ev4q")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]-20"
+
+[node name="RichTextLabel14" type="RichTextLabel" parent="Lateearlykeyboard" unique_id=649081069]
+visible = false
+clip_contents = false
+offset_left = -56.0
+offset_top = -8.0
+offset_right = -40.0
+offset_bottom = 16.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_8ev4q")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]-30"
+
+[node name="RichTextLabel15" type="RichTextLabel" parent="Lateearlykeyboard" unique_id=812717241]
+visible = false
+clip_contents = false
+offset_left = -72.0
+offset_top = -8.0
+offset_right = -56.0
+offset_bottom = 16.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_8ev4q")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]-40"
+
+[node name="RichTextLabel16" type="RichTextLabel" parent="Lateearlykeyboard" unique_id=1255775460]
+visible = false
+clip_contents = false
+offset_left = -88.0
+offset_top = -8.0
+offset_right = -72.0
+offset_bottom = 16.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_8ev4q")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]-50"
+
+[node name="RichTextLabel8" type="RichTextLabel" parent="Lateearlykeyboard" unique_id=1817836873]
+visible = false
+clip_contents = false
+offset_left = 24.0
+offset_top = -8.0
+offset_right = 40.0
+offset_bottom = 16.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_8ev4q")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]20"
+
+[node name="RichTextLabel9" type="RichTextLabel" parent="Lateearlykeyboard" unique_id=50106327]
+visible = false
+clip_contents = false
+offset_left = 40.0
+offset_top = -8.0
+offset_right = 56.0
+offset_bottom = 16.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_8ev4q")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]30"
+
+[node name="RichTextLabel10" type="RichTextLabel" parent="Lateearlykeyboard" unique_id=569177455]
+visible = false
+clip_contents = false
+offset_left = 56.0
+offset_top = -8.0
+offset_right = 72.0
+offset_bottom = 16.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_8ev4q")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]40"
+
+[node name="RichTextLabel11" type="RichTextLabel" parent="Lateearlykeyboard" unique_id=1404579022]
+visible = false
+clip_contents = false
+offset_left = 72.0
+offset_top = -8.0
+offset_right = 88.0
+offset_bottom = 16.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_8ev4q")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]50"
+
+[node name="RichTextLabel17" type="RichTextLabel" parent="Lateearlykeyboard" unique_id=258231961]
+clip_contents = false
+offset_left = 100.0
+offset_top = -15.0
+offset_right = 116.0
+offset_bottom = 9.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_bl2k3")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]+"
+
+[node name="RichTextLabel18" type="RichTextLabel" parent="Lateearlykeyboard" unique_id=1585368316]
+clip_contents = false
+offset_left = -114.0
+offset_top = -16.0
+offset_right = -98.0
+offset_bottom = 8.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_bl2k3")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]-"
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="Lateearlykeyboard" unique_id=373086487]
+clip_contents = false
+offset_left = 40.0
+offset_top = -29.0
+offset_right = 176.0
+offset_bottom = -8.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_8ev4q")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]Delayed Flashes"
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="Lateearlykeyboard" unique_id=417209921]
+clip_contents = false
+offset_left = -172.0
+offset_top = -29.0
+offset_right = -36.0
+offset_bottom = -8.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_8ev4q")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]Earlier Flashes"
+
+[node name="StarGuy" type="AnimatedSprite2D" parent="." unique_id=1077290014]
+position = Vector2(160, 154)
+sprite_frames = SubResource("SpriteFrames_bl2k3")
+autoplay = "default"
+frame_progress = 0.47772205
+
+[node name="LatencyText" type="RichTextLabel" parent="StarGuy" unique_id=1072704788]
+clip_contents = false
+offset_left = -159.0
+offset_top = 8.0
+offset_right = 161.0
+offset_bottom = 29.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_8ev4q")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "[center]hello"
+
+[node name="RichTextLabel19" type="RichTextLabel" parent="StarGuy/LatencyText" unique_id=988665874]
+clip_contents = false
+layout_mode = 0
+offset_left = 165.0
+offset_top = -22.0
+offset_right = 181.0
+offset_bottom = 2.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_bl2k3")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]>"
+
+[node name="RichTextLabel20" type="RichTextLabel" parent="StarGuy/LatencyText" unique_id=173029430]
+clip_contents = false
+layout_mode = 0
+offset_left = 140.0
+offset_top = -21.0
+offset_right = 156.0
+offset_bottom = 3.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_bl2k3")
+theme_override_colors/font_outline_color = Color(0.23202235, 0.09115731, 2.4065375e-08, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]<"
+
+[node name="LilBeep" type="AudioStreamPlayer" parent="." unique_id=1439893770]
+stream = ExtResource("17_uqea7")
+volume_db = -15.0
+
+[node name="DelayTimer" type="Timer" parent="." unique_id=1814735855]
+wait_time = 0.15
+one_shot = true
+
+[node name="Restart" type="Timer" parent="." unique_id=1341419726]
+wait_time = 0.05
+one_shot = true
+
+[connection signal="SongEnded" from="Conductor" to="." method="_on_conductor_song_ended"]
+[connection signal="timeout" from="HitTimerLabel" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="VisualGuy/LilTimer" to="VisualGuy" method="_on_lil_timer_timeout"]
+[connection signal="timeout" from="DelayTimer" to="." method="_on_delay_timer_timeout"]
+[connection signal="timeout" from="Restart" to="." method="_on_restart_timeout"]

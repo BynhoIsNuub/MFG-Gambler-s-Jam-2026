@@ -1,0 +1,398 @@
+[gd_scene format=3 uid="uid://by116p4l61wnf"]
+
+[ext_resource type="Script" uid="uid://bdv6456ygylqh" path="res://Common/SongManager/song_manager.gd" id="1_yam28"]
+[ext_resource type="PackedScene" uid="uid://clp86m6f3o0fv" path="res://Common/Player/player.tscn" id="2_5luw4"]
+[ext_resource type="AudioStream" uid="uid://cegxh0pd7aj4d" path="res://Soundtrack/Music/11DaNoit.ogg" id="3_p5dwu"]
+[ext_resource type="AudioStream" uid="uid://cty2nmqasl8qs" path="res://Soundtrack/SFX/checkpointjingle.wav" id="4_n6rft"]
+[ext_resource type="PackedScene" uid="uid://b5dfo2i5ftcp2" path="res://Common/Conductor/conductor.tscn" id="4_pbtl7"]
+[ext_resource type="AudioStream" uid="uid://b5tgjw43sft2t" path="res://Soundtrack/whsitle1.wav" id="5_ypfiu"]
+[ext_resource type="AudioStream" uid="uid://bcafopn6b4yhc" path="res://Soundtrack/whistle2.wav" id="6_ikn6w"]
+[ext_resource type="AudioStream" uid="uid://bd1c1eto7dn8j" path="res://Common/Conductor/SFX/hit.wav" id="7_iqc2g"]
+[ext_resource type="AudioStream" uid="uid://cr8s11ad0xqon" path="res://Soundtrack/SFX/DogSounds/dogsound1.wav" id="8_ldluh"]
+[ext_resource type="AudioStream" uid="uid://c1e3ho75xgn52" path="res://Soundtrack/SFX/DogSounds/dogsound2.wav" id="9_24sul"]
+[ext_resource type="AudioStream" uid="uid://ckky1waxpo4fg" path="res://Soundtrack/SFX/DogSounds/dogsound3.wav" id="10_876vo"]
+[ext_resource type="AudioStream" uid="uid://cinnvp77p68wm" path="res://Soundtrack/SFX/DogSounds/dogsound4.wav" id="11_3iw3i"]
+[ext_resource type="AudioStream" uid="uid://d2uycr5g34j1g" path="res://Soundtrack/SFX/DogSounds/dogsound5.wav" id="12_8b6dc"]
+[ext_resource type="AudioStream" uid="uid://dmhcj5xuitnb2" path="res://Soundtrack/SFX/DogSounds/dogsound6.wav" id="13_bvess"]
+[ext_resource type="Theme" uid="uid://dbkj0nqdwn3fh" path="res://Common/Fonts/DEFAULT_THEME.tres" id="14_ldluh"]
+[ext_resource type="Theme" uid="uid://xx0uarkxm11w" path="res://Common/Fonts/new_theme.tres" id="15_3iw3i"]
+[ext_resource type="Texture2D" uid="uid://d0q8wcomvcg5p" path="res://Assets/SongManager/beatballdg.png" id="15_876vo"]
+[ext_resource type="Texture2D" uid="uid://cjum71bmo3e1o" path="res://Assets/SongManager/cursorscroll.png" id="16_3iw3i"]
+[ext_resource type="AudioStream" uid="uid://capxjupx33sm7" path="res://Soundtrack/SFX/Scratches/scratch1.wav" id="18_p5dwu"]
+[ext_resource type="AudioStream" uid="uid://bl6bi0nausbpw" path="res://Soundtrack/SFX/Scratches/scratch2.wav" id="19_54ily"]
+[ext_resource type="AudioStream" uid="uid://c3d0kabk5tmef" path="res://Soundtrack/SFX/Scratches/scratch3.wav" id="20_ne568"]
+[ext_resource type="AudioStream" uid="uid://tmdl5w4llbp" path="res://Soundtrack/SFX/Scratches/scratch4.wav" id="21_n6rft"]
+[ext_resource type="AudioStream" uid="uid://b3l4mg2gh0cxa" path="res://Soundtrack/SFX/Scratches/scratch5.wav" id="22_meti4"]
+[ext_resource type="AudioStream" uid="uid://dddj65jtu1r4e" path="res://Soundtrack/SFX/Scratches/scratch6.wav" id="23_i5y8r"]
+[ext_resource type="AudioStream" uid="uid://q5ssj5a7f4pl" path="res://Soundtrack/SFX/Scratches/scratch7.wav" id="24_2qjwn"]
+[ext_resource type="AudioStream" uid="uid://cwqsp5vl7irrm" path="res://Soundtrack/jingle.wav" id="25_54ily"]
+[ext_resource type="Texture2D" uid="uid://jei4n6moh4tg" path="res://Assets/Dog2/caramelo.png" id="26_ne568"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3iw3i"]
+size = Vector2(12, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8b6dc"]
+size = Vector2(6, 20)
+
+[sub_resource type="Animation" id="Animation_54ily"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Yipee:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ne568"]
+resource_name = "new_animation"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Yipee:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_n6rft"]
+resource_name = "yipee"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Yipee:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_meti4"]
+_data = {
+&"RESET": SubResource("Animation_54ily"),
+&"new_animation": SubResource("Animation_ne568"),
+&"yipee": SubResource("Animation_n6rft")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("26_ne568")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="SongManager" type="Node2D" unique_id=149351724]
+script = ExtResource("1_yam28")
+
+[node name="GameCamera" type="Camera2D" parent="." unique_id=296037668]
+position = Vector2(160, 90)
+
+[node name="Conductor" parent="." unique_id=914256112 instance=ExtResource("4_pbtl7")]
+stream = ExtResource("3_p5dwu")
+bpm = 130.0
+
+[node name="SingDog" type="AudioStreamPlayer" parent="." unique_id=1646831778]
+
+[node name="CheckpointJingle" type="AudioStreamPlayer" parent="." unique_id=772736364]
+stream = ExtResource("4_n6rft")
+volume_db = 2.0
+
+[node name="Player" parent="." unique_id=427047291 instance=ExtResource("2_5luw4")]
+position = Vector2(72, 112)
+
+[node name="SFX" type="Node" parent="." unique_id=121240312]
+
+[node name="WhistleSFX1" type="AudioStreamPlayer" parent="SFX" unique_id=765902843]
+stream = ExtResource("5_ypfiu")
+
+[node name="WhistleSFX2" type="AudioStreamPlayer" parent="SFX" unique_id=1039622575]
+stream = ExtResource("6_ikn6w")
+
+[node name="HitSFX" type="AudioStreamPlayer" parent="SFX" unique_id=178034801]
+stream = ExtResource("7_iqc2g")
+volume_db = 10.0
+
+[node name="BarkSFX1" type="AudioStreamPlayer" parent="SFX" unique_id=1075492438]
+stream = ExtResource("7_iqc2g")
+
+[node name="DogSounds" type="Node" parent="SFX" unique_id=516113529]
+
+[node name="DogSound1" type="AudioStreamPlayer" parent="SFX/DogSounds" unique_id=408661677]
+stream = ExtResource("8_ldluh")
+
+[node name="DogSound2" type="AudioStreamPlayer" parent="SFX/DogSounds" unique_id=312870409]
+stream = ExtResource("9_24sul")
+
+[node name="DogSound3" type="AudioStreamPlayer" parent="SFX/DogSounds" unique_id=1252188206]
+stream = ExtResource("10_876vo")
+
+[node name="DogSound4" type="AudioStreamPlayer" parent="SFX/DogSounds" unique_id=1276492111]
+stream = ExtResource("11_3iw3i")
+
+[node name="DogSound5" type="AudioStreamPlayer" parent="SFX/DogSounds" unique_id=410556811]
+stream = ExtResource("12_8b6dc")
+
+[node name="DogSound6" type="AudioStreamPlayer" parent="SFX/DogSounds" unique_id=1299625829]
+stream = ExtResource("13_bvess")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1101740560]
+
+[node name="SpamTEXT" type="RichTextLabel" parent="UI" unique_id=1028970309]
+clip_contents = false
+offset_left = 128.0
+offset_top = 24.0
+offset_right = 208.0
+offset_bottom = 48.0
+theme = ExtResource("14_ldluh")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.13725491, 0.08235294, 0.2509804, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/normal_font_size = 20
+text = "SPAM"
+
+[node name="NumberText" type="RichTextLabel" parent="UI" unique_id=1447087355]
+visible = false
+clip_contents = false
+offset_left = 128.0
+offset_top = 24.0
+offset_right = 208.0
+offset_bottom = 48.0
+theme = ExtResource("14_ldluh")
+theme_override_colors/default_color = Color(0.9442353, 0.37231404, 0.18505171, 1)
+theme_override_colors/font_outline_color = Color(0.27148947, 0, 0.052315168, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[center]1"
+
+[node name="ScoreText" type="RichTextLabel" parent="UI" unique_id=1205079312]
+clip_contents = false
+offset_left = 184.0
+offset_top = 8.0
+offset_right = 352.0
+offset_bottom = 32.0
+theme = ExtResource("14_ldluh")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.13725491, 0.08235294, 0.2509804, 1)
+theme_override_constants/outline_size = 8
+bbcode_enabled = true
+text = "[center]Score : 0"
+
+[node name="LegendasLabel" type="RichTextLabel" parent="UI" unique_id=11465285]
+visible = false
+clip_contents = false
+offset_top = 120.0
+offset_right = 320.0
+offset_bottom = 144.0
+theme = ExtResource("15_3iw3i")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.13725491, 0.08235294, 0.2509804, 1)
+theme_override_constants/outline_size = 8
+bbcode_enabled = true
+text = "[center]Legenda"
+
+[node name="LegendasLabel2" type="RichTextLabel" parent="UI" unique_id=1552100866]
+visible = false
+clip_contents = false
+offset_top = 130.0
+offset_right = 320.0
+offset_bottom = 154.0
+theme = ExtResource("15_3iw3i")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.13725491, 0.08235294, 0.2509804, 1)
+theme_override_constants/outline_size = 8
+bbcode_enabled = true
+text = "[center]"
+
+[node name="ScoreText2" type="RichTextLabel" parent="UI" unique_id=1157245255]
+visible = false
+clip_contents = false
+offset_left = 184.0
+offset_top = 48.0
+offset_right = 316.0
+offset_bottom = 127.0
+theme = ExtResource("15_3iw3i")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.13725491, 0.08235294, 0.2509804, 1)
+theme_override_constants/outline_size = 8
+bbcode_enabled = true
+text = "[center]Score : 0"
+
+[node name="Yipee" type="Control" parent="UI" unique_id=52341229]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="UI/Yipee" unique_id=1183036865]
+layout_mode = 0
+offset_top = 32.0
+offset_right = 320.0
+offset_bottom = 96.0
+color = Color(1, 1, 1, 0.76862746)
+metadata/_edit_lock_ = true
+
+[node name="SpamTEXT4" type="RichTextLabel" parent="UI/Yipee" unique_id=2058745395]
+clip_contents = false
+layout_mode = 0
+offset_left = 88.0
+offset_top = 40.0
+offset_right = 248.0
+offset_bottom = 64.0
+theme = ExtResource("14_ldluh")
+theme_override_colors/default_color = Color(0.9442353, 0.37231404, 0.18505171, 1)
+theme_override_colors/font_outline_color = Color(0.27148947, 0, 0.052315168, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[center][rainbow freq=1 sat=.4 val=1]yipeee!"
+
+[node name="SpamTEXT3" type="RichTextLabel" parent="UI/Yipee" unique_id=1717357784]
+clip_contents = false
+layout_mode = 0
+offset_left = 56.0
+offset_top = 72.0
+offset_right = 270.0
+offset_bottom = 141.0
+theme = ExtResource("14_ldluh")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.13725491, 0.08235294, 0.2509804, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = "[center][rainbow freq=1 sat=.4 val=1]you did it!"
+metadata/_edit_lock_ = true
+
+[node name="DetectArea" type="Area2D" parent="UI" unique_id=753918619]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UI/DetectArea" unique_id=855395617]
+position = Vector2(72, 152)
+shape = SubResource("RectangleShape2D_3iw3i")
+
+[node name="ColorArea" type="Area2D" parent="UI" unique_id=1090674064]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UI/ColorArea" unique_id=1857055807]
+position = Vector2(48, 152)
+shape = SubResource("RectangleShape2D_8b6dc")
+debug_color = Color(0.7330702, 0.23125559, 1, 0.41960785)
+
+[node name="KillArea" type="Area2D" parent="UI" unique_id=1817303904]
+position = Vector2(-64, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UI/KillArea" unique_id=499507407]
+position = Vector2(48, 152)
+shape = SubResource("RectangleShape2D_8b6dc")
+debug_color = Color(0.7330702, 0.23125559, 1, 0.41960785)
+
+[node name="ColorRect" type="ColorRect" parent="UI" unique_id=158899764]
+offset_left = 8.0
+offset_top = 144.0
+offset_right = 312.0
+offset_bottom = 160.0
+color = Color(1, 1, 1, 0.56078434)
+
+[node name="ColorRect2" type="ColorRect" parent="UI" unique_id=627882845]
+offset_left = 9.0
+offset_top = 160.0
+offset_right = 311.0
+offset_bottom = 161.0
+color = Color(1, 1, 1, 0.56078434)
+
+[node name="Control" type="Control" parent="UI" unique_id=1242259621]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 9.0
+offset_top = 144.0
+offset_right = 311.0
+offset_bottom = 160.0
+
+[node name="ScrollingLine" type="Node2D" parent="UI/Control" unique_id=671032712]
+position = Vector2(-9, -144)
+
+[node name="Sprite2D" type="Sprite2D" parent="UI/Control/ScrollingLine" unique_id=943343585]
+position = Vector2(72, 152)
+
+[node name="ScrollTexture" type="TextureRect" parent="UI/Control/ScrollingLine" unique_id=725580015]
+offset_left = 64.0
+offset_top = 144.0
+offset_right = 450.0
+offset_bottom = 160.0
+texture = ExtResource("15_876vo")
+stretch_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect3" type="ColorRect" parent="UI" unique_id=622615359]
+offset_left = 9.0
+offset_top = 143.0
+offset_right = 311.0
+offset_bottom = 144.0
+color = Color(1, 1, 1, 0.56078434)
+
+[node name="Cursorscroll" type="Sprite2D" parent="UI" unique_id=1406701056]
+position = Vector2(72, 152)
+texture = ExtResource("16_3iw3i")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI" unique_id=805727253]
+libraries/ = SubResource("AnimationLibrary_meti4")
+autoplay = &"new_animation"
+
+[node name="LegendasTimer" type="Timer" parent="." unique_id=1787554551]
+one_shot = true
+
+[node name="Scratches" type="Node" parent="." unique_id=1403773715]
+
+[node name="Scratch1" type="AudioStreamPlayer" parent="Scratches" unique_id=458458510]
+stream = ExtResource("18_p5dwu")
+
+[node name="Scratch2" type="AudioStreamPlayer" parent="Scratches" unique_id=1397238313]
+stream = ExtResource("19_54ily")
+
+[node name="Scratch3" type="AudioStreamPlayer" parent="Scratches" unique_id=313519423]
+stream = ExtResource("20_ne568")
+
+[node name="Scratch4" type="AudioStreamPlayer" parent="Scratches" unique_id=1472788283]
+stream = ExtResource("21_n6rft")
+
+[node name="Scratch5" type="AudioStreamPlayer" parent="Scratches" unique_id=951261512]
+stream = ExtResource("22_meti4")
+
+[node name="Scratch6" type="AudioStreamPlayer" parent="Scratches" unique_id=1453271782]
+stream = ExtResource("23_i5y8r")
+
+[node name="Scratch7" type="AudioStreamPlayer" parent="Scratches" unique_id=103424202]
+stream = ExtResource("24_2qjwn")
+
+[node name="Jingle" type="AudioStreamPlayer" parent="." unique_id=2018808135]
+stream = ExtResource("25_54ily")
+volume_db = 2.0
+
+[node name="Caramelo" type="AnimatedSprite2D" parent="." unique_id=511725030]
+position = Vector2(240, 88)
+sprite_frames = SubResource("SpriteFrames_xrivr")
+autoplay = "default"
+
+[connection signal="finished" from="SingDog" to="." method="_on_sing_dog_finished"]
+[connection signal="area_entered" from="UI/DetectArea" to="." method="_on_detect_area_area_entered"]
+[connection signal="area_exited" from="UI/DetectArea" to="." method="_on_detect_area_area_exited"]
+[connection signal="area_entered" from="UI/ColorArea" to="." method="_on_color_area_area_entered"]
+[connection signal="area_entered" from="UI/KillArea" to="." method="_on_kill_area_area_entered"]
+[connection signal="timeout" from="LegendasTimer" to="." method="_on_subtitles_timer_timeout"]

@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://xx0uarkxm11w"]
+
+[ext_resource type="FontFile" uid="uid://b1cgeqxoe5hou" path="res://Common/Fonts/04B_03__.TTF" id="1_od64v"]
+
+[resource]
+default_font = ExtResource("1_od64v")
+default_font_size = 8

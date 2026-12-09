@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://dbkj0nqdwn3fh"]
+
+[ext_resource type="FontFile" uid="uid://boivpep6hlav4" path="res://Common/Fonts/SpookyExpanded.ttf" id="1_ixyp5"]
+
+[resource]
+default_font = ExtResource("1_ixyp5")
+default_font_size = 10

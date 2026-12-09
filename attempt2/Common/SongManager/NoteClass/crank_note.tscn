@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cm1bu6igj1d1w"]
+
+[ext_resource type="Texture2D" uid="uid://cqd7hycloyn0v" path="res://Assets/SongManager/cranknote.png" id="1_1km1h"]
+[ext_resource type="Script" uid="uid://c2bqu5u146eo2" path="res://Common/SongManager/NoteClass/crank_note.gd" id="1_lhhd0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(16, 8)
+
+[node name="CrankNote" type="Area2D" unique_id=1622797998]
+script = ExtResource("1_lhhd0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=457625776]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="Cranknote" type="Sprite2D" parent="." unique_id=2105265011]
+texture = ExtResource("1_1km1h")
