@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://tmcsp2ip7e5a" path="res://Assets/SongManager/z.png" id="2_rk6e3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
-size = Vector2(14, 16)
+size = Vector2(10, 16)
 
 [node name="Note" type="Area2D" unique_id=170521383 groups=["Note"]]
 script = ExtResource("1_alcfb")

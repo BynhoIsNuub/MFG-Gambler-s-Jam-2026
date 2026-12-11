@@ -1,11 +1,49 @@
 [gd_scene format=3 uid="uid://bcx7h7sa0a3ls"]
 
 [ext_resource type="Script" uid="uid://pdpu5mgne1yb" path="res://Screens/game_over.gd" id="1_rqsc4"]
+[ext_resource type="Theme" uid="uid://dbkj0nqdwn3fh" path="res://Common/Fonts/DEFAULT_THEME.tres" id="2_5dqdo"]
 [ext_resource type="FontFile" uid="uid://b1cgeqxoe5hou" path="res://Common/Fonts/04B_03__.TTF" id="2_onka8"]
+[ext_resource type="Texture2D" uid="uid://c0chgoyhohf6w" path="res://Assets/Drawings/gameover.png" id="4_8vjis"]
 
 [sub_resource type="Theme" id="Theme_3kj0l"]
 default_font = ExtResource("2_onka8")
 default_font_size = 8
+
+[sub_resource type="Animation" id="Animation_5dqdo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect3:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.13725491, 0.08235294, 0.2509804, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_8vjis"]
+resource_name = "new_animation"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect3:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.13725491, 0.08235294, 0.2509804, 1), Color(0.13725491, 0.08235294, 0.2509804, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vgfo5"]
+_data = {
+&"RESET": SubResource("Animation_5dqdo"),
+&"new_animation": SubResource("Animation_8vjis")
+}
 
 [node name="GameOver" type="Node2D" unique_id=2107398432]
 script = ExtResource("1_rqsc4")
@@ -15,34 +53,73 @@ offset_right = 320.0
 offset_bottom = 184.0
 color = Color(0.13725491, 0.08235294, 0.2509804, 1)
 
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=463863580]
+offset_top = 44.0
+offset_right = 320.0
+offset_bottom = 76.0
+color = Color(0.37254903, 0.58431375, 0.89411765, 0.54901963)
+
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=702609419]
+offset_top = -13.0
+offset_right = 320.0
+offset_bottom = 19.0
+color = Color(0.37254903, 0.58431375, 0.89411765, 0.54901963)
+
 [node name="RichTextLabel2" type="RichTextLabel" parent="." unique_id=1212612176]
 clip_contents = false
-offset_top = 16.0
-offset_right = 320.0
-offset_bottom = 37.0
+offset_left = 104.0
+offset_top = 72.0
+offset_right = 424.0
+offset_bottom = 96.0
 size_flags_horizontal = 4
-theme = SubResource("Theme_3kj0l")
+theme = ExtResource("2_5dqdo")
 theme_override_colors/font_outline_color = Color(0.2, 0.14901961, 0.3019608, 1)
 theme_override_constants/outline_size = 4
 bbcode_enabled = true
 text = "
-[center]oops! you've been caught!"
+[center][wave]You failed."
 
 [node name="RichTextLabel3" type="RichTextLabel" parent="." unique_id=2023325325]
 clip_contents = false
-offset_top = 112.0
+offset_top = 149.0
 offset_right = 320.0
-offset_bottom = 133.0
+offset_bottom = 170.0
 size_flags_horizontal = 4
 theme = SubResource("Theme_3kj0l")
 theme_override_colors/font_outline_color = Color(0.13725491, 0.08235294, 0.2509804, 1)
 theme_override_constants/outline_size = 4
 bbcode_enabled = true
 text = "
-[center]z to restart"
+[center]z to restart from checkpoint"
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="." unique_id=136488887]
+clip_contents = false
+offset_top = 159.0
+offset_right = 320.0
+offset_bottom = 180.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_3kj0l")
+theme_override_colors/font_outline_color = Color(0.13725491, 0.08235294, 0.2509804, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]x to restart from start"
 
 [node name="Timer" type="Timer" parent="." unique_id=1724286781]
 one_shot = true
 autostart = true
+
+[node name="Gameover" type="Sprite2D" parent="." unique_id=1347058469]
+position = Vector2(160, 61)
+texture = ExtResource("4_8vjis")
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=294827484]
+offset_right = 320.0
+offset_bottom = 184.0
+color = Color(0.13725491, 0.08235294, 0.2509804, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1132373160]
+libraries/ = SubResource("AnimationLibrary_vgfo5")
+autoplay = &"new_animation"
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

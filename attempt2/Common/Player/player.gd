@@ -13,10 +13,16 @@ func _process(delta):
 	skew = lerp(skew, 0.0, delta*8)
 	
 	if Global.player_hp == 0:
+		var song_manager =  get_parent()
+		var  main = song_manager.get_parent()
+		
 		
 		var g = GAME_OVER.instantiate()
-		get_parent().get_parent().add_child(g)
-		get_parent().queue_free()
+		main.camera_move_to = main.default_camera_pos
+		main.game_camera.position = main.default_camera_pos
+		
+		main.add_child(g)
+		song_manager.queue_free()
 		
 		rects[0].hide()
 		rects[1].hide()

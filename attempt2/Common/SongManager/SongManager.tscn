@@ -2,12 +2,15 @@
 
 [ext_resource type="Script" uid="uid://bdv6456ygylqh" path="res://Common/SongManager/song_manager.gd" id="1_yam28"]
 [ext_resource type="PackedScene" uid="uid://clp86m6f3o0fv" path="res://Common/Player/player.tscn" id="2_5luw4"]
+[ext_resource type="Texture2D" uid="uid://cmhxh6ghisuv5" path="res://Assets/Dog2/background.png" id="2_meti4"]
+[ext_resource type="Texture2D" uid="uid://ceqmt283jo46k" path="res://Assets/Dog2/BACKGROUNwidnowopen.png" id="3_2qjwn"]
 [ext_resource type="AudioStream" uid="uid://cegxh0pd7aj4d" path="res://Soundtrack/Music/11DaNoit.ogg" id="3_p5dwu"]
 [ext_resource type="AudioStream" uid="uid://cty2nmqasl8qs" path="res://Soundtrack/SFX/checkpointjingle.wav" id="4_n6rft"]
 [ext_resource type="PackedScene" uid="uid://b5dfo2i5ftcp2" path="res://Common/Conductor/conductor.tscn" id="4_pbtl7"]
 [ext_resource type="AudioStream" uid="uid://b5tgjw43sft2t" path="res://Soundtrack/whsitle1.wav" id="5_ypfiu"]
 [ext_resource type="AudioStream" uid="uid://bcafopn6b4yhc" path="res://Soundtrack/whistle2.wav" id="6_ikn6w"]
 [ext_resource type="AudioStream" uid="uid://bd1c1eto7dn8j" path="res://Common/Conductor/SFX/hit.wav" id="7_iqc2g"]
+[ext_resource type="AudioStream" uid="uid://dlcx05i7scfff" path="res://Soundtrack/SFX/soundreality-opening-door-411632.mp3" id="8_biasy"]
 [ext_resource type="AudioStream" uid="uid://cr8s11ad0xqon" path="res://Soundtrack/SFX/DogSounds/dogsound1.wav" id="8_ldluh"]
 [ext_resource type="AudioStream" uid="uid://c1e3ho75xgn52" path="res://Soundtrack/SFX/DogSounds/dogsound2.wav" id="9_24sul"]
 [ext_resource type="AudioStream" uid="uid://ckky1waxpo4fg" path="res://Soundtrack/SFX/DogSounds/dogsound3.wav" id="10_876vo"]
@@ -26,7 +29,31 @@
 [ext_resource type="AudioStream" uid="uid://dddj65jtu1r4e" path="res://Soundtrack/SFX/Scratches/scratch6.wav" id="23_i5y8r"]
 [ext_resource type="AudioStream" uid="uid://q5ssj5a7f4pl" path="res://Soundtrack/SFX/Scratches/scratch7.wav" id="24_2qjwn"]
 [ext_resource type="AudioStream" uid="uid://cwqsp5vl7irrm" path="res://Soundtrack/jingle.wav" id="25_54ily"]
-[ext_resource type="Texture2D" uid="uid://jei4n6moh4tg" path="res://Assets/Dog2/caramelo.png" id="26_ne568"]
+[ext_resource type="Texture2D" uid="uid://i4plitm17mes" path="res://Assets/Dog2/light.png" id="29_i5y8r"]
+[ext_resource type="Texture2D" uid="uid://dr3emve38nx4p" path="res://Assets/Dog2/sombra.png" id="30_h1vfs"]
+[ext_resource type="Texture2D" uid="uid://bxug7us6hlf35" path="res://Assets/Dog2/caramelo2.png" id="32_euqvu"]
+[ext_resource type="Texture2D" uid="uid://dcqrnj25lw4c2" path="res://Assets/Dog2/caramelo3.png" id="32_lu4pr"]
+[ext_resource type="FontFile" uid="uid://b1cgeqxoe5hou" path="res://Common/Fonts/04B_03__.TTF" id="33_euqvu"]
+[ext_resource type="Texture2D" uid="uid://dnktgc15wynou" path="res://Assets/Dog2/caramelo1.png" id="33_lu4pr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b1lj4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_meti4")
+}],
+"loop": 1,
+"name": &"Normal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_2qjwn")
+}],
+"loop": 1,
+"name": &"WindowOpen",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3iw3i"]
 size = Vector2(12, 16)
@@ -86,22 +113,65 @@ _data = {
 &"yipee": SubResource("Animation_n6rft")
 }
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_13qdw"]
+animations = [{
+"frames": [{
+"duration": 60.0,
+"texture": ExtResource("29_i5y8r")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_i5y8r")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("26_ne568")
+"texture": ExtResource("32_lu4pr")
+}],
+"loop": 1,
+"name": &"Guitar",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 4.0,
+"texture": ExtResource("32_euqvu")
+}],
+"loop": 0,
+"name": &"Sing",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("33_lu4pr")
 }],
 "loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
 
+[sub_resource type="Theme" id="Theme_lu4pr"]
+default_font = ExtResource("33_euqvu")
+default_font_size = 8
+
 [node name="SongManager" type="Node2D" unique_id=149351724]
 script = ExtResource("1_yam28")
 
-[node name="GameCamera" type="Camera2D" parent="." unique_id=296037668]
-position = Vector2(160, 90)
+[node name="Background" type="AnimatedSprite2D" parent="." unique_id=472291024]
+position = Vector2(160, 56)
+sprite_frames = SubResource("SpriteFrames_b1lj4")
+animation = &"WindowOpen"
+autoplay = "Normal"
 
 [node name="Conductor" parent="." unique_id=914256112 instance=ExtResource("4_pbtl7")]
 stream = ExtResource("3_p5dwu")
@@ -117,6 +187,10 @@ volume_db = 2.0
 position = Vector2(72, 112)
 
 [node name="SFX" type="Node" parent="." unique_id=121240312]
+
+[node name="ClosingWindow" type="AudioStreamPlayer" parent="SFX" unique_id=1509788035]
+stream = ExtResource("8_biasy")
+pitch_scale = 0.8
 
 [node name="WhistleSFX1" type="AudioStreamPlayer" parent="SFX" unique_id=765902843]
 stream = ExtResource("5_ypfiu")
@@ -197,9 +271,9 @@ text = "[center]Score : 0"
 [node name="LegendasLabel" type="RichTextLabel" parent="UI" unique_id=11465285]
 visible = false
 clip_contents = false
-offset_top = 120.0
+offset_top = 122.0
 offset_right = 320.0
-offset_bottom = 144.0
+offset_bottom = 146.0
 theme = ExtResource("15_3iw3i")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.13725491, 0.08235294, 0.2509804, 1)
@@ -210,15 +284,15 @@ text = "[center]Legenda"
 [node name="LegendasLabel2" type="RichTextLabel" parent="UI" unique_id=1552100866]
 visible = false
 clip_contents = false
-offset_top = 130.0
+offset_top = 133.0
 offset_right = 320.0
-offset_bottom = 154.0
+offset_bottom = 157.0
 theme = ExtResource("15_3iw3i")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.13725491, 0.08235294, 0.2509804, 1)
 theme_override_constants/outline_size = 8
 bbcode_enabled = true
-text = "[center]"
+text = "[center]Legenda Player"
 
 [node name="ScoreText2" type="RichTextLabel" parent="UI" unique_id=1157245255]
 visible = false
@@ -355,6 +429,20 @@ texture = ExtResource("16_3iw3i")
 libraries/ = SubResource("AnimationLibrary_meti4")
 autoplay = &"new_animation"
 
+[node name="TutorialText" type="RichTextLabel" parent="UI" unique_id=626750307]
+clip_contents = false
+offset_left = 24.0
+offset_top = 163.0
+offset_right = 125.0
+offset_bottom = 247.0
+theme = ExtResource("15_3iw3i")
+theme_override_colors/default_color = Color(0.13725491, 0.08235294, 0.2509804, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/normal_font_size = 8
+bbcode_enabled = true
+text = "[center]When it reaches here"
+
 [node name="LegendasTimer" type="Timer" parent="." unique_id=1787554551]
 one_shot = true
 
@@ -383,12 +471,47 @@ stream = ExtResource("24_2qjwn")
 
 [node name="Jingle" type="AudioStreamPlayer" parent="." unique_id=2018808135]
 stream = ExtResource("25_54ily")
-volume_db = 2.0
+volume_db = 6.0
 
-[node name="Caramelo" type="AnimatedSprite2D" parent="." unique_id=511725030]
-position = Vector2(240, 88)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1830374838]
+position = Vector2(160, 58)
+sprite_frames = SubResource("SpriteFrames_13qdw")
+autoplay = "default"
+frame_progress = 0.9421575
+
+[node name="Caramelo" type="Node2D" parent="." unique_id=1068322860]
+position = Vector2(240, 114)
+
+[node name="Sombra" type="Sprite2D" parent="Caramelo" unique_id=51133266]
+modulate = Color(1, 1, 1, 0.2901961)
+position = Vector2(0, -4)
+texture = ExtResource("30_h1vfs")
+
+[node name="CarameloSprite" type="AnimatedSprite2D" parent="Caramelo" unique_id=511725030]
+position = Vector2(-6, -43)
 sprite_frames = SubResource("SpriteFrames_xrivr")
 autoplay = "default"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Caramelo" unique_id=1369164677]
+clip_contents = false
+offset_left = -157.0
+offset_top = -6.0
+offset_right = 163.0
+offset_bottom = 15.0
+size_flags_horizontal = 4
+theme = SubResource("Theme_lu4pr")
+theme_override_colors/font_outline_color = Color(0.2, 0.14901961, 0.3019608, 1)
+theme_override_constants/outline_size = 4
+bbcode_enabled = true
+text = "
+[center]"
+
+[node name="WindowTimer" type="Timer" parent="." unique_id=333005099]
+wait_time = 8.0
+one_shot = true
+
+[node name="CarameloTimer" type="Timer" parent="." unique_id=832078915]
+one_shot = true
 
 [connection signal="finished" from="SingDog" to="." method="_on_sing_dog_finished"]
 [connection signal="area_entered" from="UI/DetectArea" to="." method="_on_detect_area_area_entered"]
@@ -396,3 +519,5 @@ autoplay = "default"
 [connection signal="area_entered" from="UI/ColorArea" to="." method="_on_color_area_area_entered"]
 [connection signal="area_entered" from="UI/KillArea" to="." method="_on_kill_area_area_entered"]
 [connection signal="timeout" from="LegendasTimer" to="." method="_on_subtitles_timer_timeout"]
+[connection signal="timeout" from="WindowTimer" to="." method="_on_window_timer_timeout"]
+[connection signal="timeout" from="CarameloTimer" to="." method="_on_caramelo_timer_timeout"]

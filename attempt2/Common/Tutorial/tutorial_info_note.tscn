@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cowno5ri5u8i6"]
+
+[ext_resource type="Theme" uid="uid://xx0uarkxm11w" path="res://Common/Fonts/new_theme.tres" id="1_7lhw7"]
+[ext_resource type="Script" uid="uid://dga75rl3kpeau" path="res://Common/Tutorial/tutorial_info_note.gd" id="1_blk72"]
+
+[node name="TutorialInfoNote" type="Node2D" unique_id=1983692573]
+top_level = true
+script = ExtResource("1_blk72")
+
+[node name="SpamTEXT2" type="RichTextLabel" parent="." unique_id=945696624]
+clip_contents = false
+offset_left = -42.0
+offset_top = -18.0
+offset_right = 59.0
+offset_bottom = 66.0
+theme = ExtResource("1_7lhw7")
+theme_override_colors/default_color = Color(0.13725491, 0.08235294, 0.2509804, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/normal_font_size = 8
+bbcode_enabled = true
+text = "[center]Press"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1123040395]
+offset_left = -2.0
+offset_top = -9.0
+offset_right = -1.0
+offset_bottom = 9.0
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=246799161]
+offset_left = -2.0
+offset_top = 9.0
+offset_right = 18.0
+offset_bottom = 10.0
+
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=972348184]
+offset_left = -2.0
+offset_top = -10.0
+offset_right = 18.0
+offset_bottom = -9.0
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=1512018942]
+offset_left = 17.0
+offset_top = -9.0
+offset_right = 18.0
+offset_bottom = 9.0

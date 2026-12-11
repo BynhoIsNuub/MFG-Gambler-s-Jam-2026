@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://clp86m6f3o0fv"]
 
 [ext_resource type="Script" uid="uid://c5yba2mudt6ce" path="res://Common/Player/player.gd" id="1_hyu67"]
+[ext_resource type="Texture2D" uid="uid://dq7gp814tjclu" path="res://Assets/Dog2/sombra2.png" id="2_48d1u"]
 [ext_resource type="Texture2D" uid="uid://ca3aueswphn5o" path="res://Assets/Player/dog.png" id="2_hyu67"]
 [ext_resource type="Theme" uid="uid://dbkj0nqdwn3fh" path="res://Common/Fonts/DEFAULT_THEME.tres" id="3_ooag5"]
 [ext_resource type="Theme" uid="uid://xx0uarkxm11w" path="res://Common/Fonts/new_theme.tres" id="4_dujjc"]
@@ -20,8 +21,13 @@ animations = [{
 [node name="Player" type="Node2D" unique_id=427047291]
 script = ExtResource("1_hyu67")
 
+[node name="Sombra2" type="Sprite2D" parent="." unique_id=1594132226]
+modulate = Color(1, 1, 1, 0.2901961)
+position = Vector2(-2, -6)
+texture = ExtResource("2_48d1u")
+
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=2108468439]
-position = Vector2(-1, -18)
+position = Vector2(-1, -19)
 sprite_frames = SubResource("SpriteFrames_xrivr")
 
 [node name="SpamTEXT" type="RichTextLabel" parent="." unique_id=1572618487]
