@@ -342,6 +342,21 @@ text = "[center][rainbow freq=1 sat=.4 val=1]yipeee!"
 [node name="SpamTEXT3" type="RichTextLabel" parent="UI/Yipee" unique_id=1717357784]
 clip_contents = false
 layout_mode = 0
+offset_left = 55.0
+offset_top = 107.0
+offset_right = 269.0
+offset_bottom = 176.0
+theme = ExtResource("14_ldluh")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.13725491, 0.08235294, 0.2509804, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = "[center][rainbow freq=1 sat=.4 val=1]Press z to continue"
+
+[node name="SpamTEXT5" type="RichTextLabel" parent="UI/Yipee" unique_id=1849548233]
+clip_contents = false
+layout_mode = 0
 offset_left = 56.0
 offset_top = 72.0
 offset_right = 270.0
@@ -353,7 +368,6 @@ theme_override_constants/outline_size = 8
 theme_override_font_sizes/normal_font_size = 10
 bbcode_enabled = true
 text = "[center][rainbow freq=1 sat=.4 val=1]you did it!"
-metadata/_edit_lock_ = true
 
 [node name="DetectArea" type="Area2D" parent="UI" unique_id=753918619]
 
@@ -430,6 +444,7 @@ libraries/ = SubResource("AnimationLibrary_meti4")
 autoplay = &"new_animation"
 
 [node name="TutorialText" type="RichTextLabel" parent="UI" unique_id=626750307]
+visible = false
 clip_contents = false
 offset_left = 24.0
 offset_top = 163.0
@@ -513,6 +528,7 @@ one_shot = true
 [node name="CarameloTimer" type="Timer" parent="." unique_id=832078915]
 one_shot = true
 
+[connection signal="SongEnded" from="Conductor" to="." method="_on_conductor_song_ended"]
 [connection signal="finished" from="SingDog" to="." method="_on_sing_dog_finished"]
 [connection signal="area_entered" from="UI/DetectArea" to="." method="_on_detect_area_area_entered"]
 [connection signal="area_exited" from="UI/DetectArea" to="." method="_on_detect_area_area_exited"]

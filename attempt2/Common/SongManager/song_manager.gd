@@ -2,9 +2,11 @@ extends Node2D
 
 const CHECKPOINTPARTICLE = preload("uid://dtao020kyew3w")
 const NOTE_CLASS = preload("uid://pjb7c0bfug7t")
+const PATROL_SCREEN = preload("uid://ilks7hy148jk")
 
-@export var play_beat = 0
+@export var play_beat = 160
 @onready var caramelo = $Caramelo
+@export var beaten_the_game = false
 
 @onready var conductor = $Conductor
 @onready var caramelo_sprite = $Caramelo/CarameloSprite
@@ -222,6 +224,14 @@ func _ready():
 	ui.hide()
 
 func _process(delta):
+	
+	if conductor.playing == false and beaten_the_game == true:
+		if Input.is_action_just_pressed("confirm_key"):
+			
+			var v = PATROL_SCREEN.instantiate()
+			get_parent().add_child(v)
+			
+			queue_free()
 	
 	if has_played_a_key == true and tutorial_text.visible == true:
 		tutorial_text.hide()
@@ -755,3 +765,7 @@ func _on_window_timer_timeout():
 
 func _on_caramelo_timer_timeout():
 	caramelo_sprite.play("default")
+
+
+func _on_conductor_song_ended() -> void:
+	beaten_the_game = true
