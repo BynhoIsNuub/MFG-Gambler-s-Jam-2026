@@ -6,6 +6,7 @@ extends Node2D
 @onready var dog = $Dog
 const STORY_TIME = preload("uid://lg8h7jtdmg13")
 
+var active = false
 var switch = false
 @onready var score_text_2 = $ScoreText2
 var can_press_play = false
@@ -19,7 +20,7 @@ func start_song():
 	caramelo.hide()
 	dog.hide()
 	score_text_2.hide()
-	
+	active = true
 	animation_player.play("new_animation")
 
 func _process(delta):
@@ -42,6 +43,9 @@ func _process(delta):
 
 
 func visual_beat(s):
+	if active == false:
+		return
+	
 	if Global.visual_beat_count == 16:
 		caramelo.show()
 		dog.show()
