@@ -2,14 +2,26 @@
 
 [ext_resource type="Script" uid="uid://cobmvot4oe4f2" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://by116p4l61wnf" path="res://Common/SongManager/SongManager.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://4d36ltyb1tfe" path="res://Screens/title_screen.tscn" id="3_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://lg8h7jtdmg13" path="res://Screens/story_time.tscn" id="3_7mycd"]
 [ext_resource type="PackedScene" uid="uid://ddyyvxbpi5fva" path="res://Common/Conductor/visual_calibrator.tscn" id="3_lquwl"]
+[ext_resource type="AudioStream" uid="uid://bd1c1eto7dn8j" path="res://Common/Conductor/SFX/hit.wav" id="5_lquwl"]
 
 [node name="Main" type="Node" unique_id=2105642897]
 script = ExtResource("1_h2yge")
 
 [node name="SongManager" parent="." unique_id=149351724 instance=ExtResource("2_1bvp3")]
 
+[node name="StoryTime" parent="." unique_id=1830654509 instance=ExtResource("3_7mycd")]
+
+[node name="TitleScreen" parent="." unique_id=1337382441 instance=ExtResource("3_1bvp3")]
+
 [node name="VisualCalibrator" parent="." unique_id=161675996 instance=ExtResource("3_lquwl")]
 
 [node name="GameCamera" type="Camera2D" parent="." unique_id=474026096]
 position = Vector2(160, 90)
+
+[node name="HitSFX" type="AudioStreamPlayer" parent="." unique_id=1466237505]
+stream = ExtResource("5_lquwl")
+volume_db = 6.0
+pitch_scale = 1.5

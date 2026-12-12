@@ -1,0 +1,236 @@
+[gd_scene format=3 uid="uid://4d36ltyb1tfe"]
+
+[ext_resource type="Script" uid="uid://cjc2nerr2k1bw" path="res://Screens/title_screen.gd" id="1_cc463"]
+[ext_resource type="Texture2D" uid="uid://bvq14gyypwawp" path="res://Assets/dogllabytitle.png" id="2_4muxt"]
+[ext_resource type="AudioStream" uid="uid://cn7jvtevab0bi" path="res://Soundtrack/Music/WhatADoggyTitleScreen.ogg" id="3_rx11o"]
+[ext_resource type="Script" uid="uid://bd41e3jtlafk2" path="res://Common/Conductor/conductor.gd" id="4_pn4sl"]
+[ext_resource type="Shader" uid="uid://b3f0lstn4sjqj" path="res://Assets/Shaders/UIShaderScroll.gdshader" id="5_rx11o"]
+[ext_resource type="Texture2D" uid="uid://b8xb1ieiuliik" path="res://Assets/Sprite-0002thingy.png" id="6_pn4sl"]
+[ext_resource type="Texture2D" uid="uid://jei4n6moh4tg" path="res://Assets/Dog2/caramelo.png" id="7_ao0oo"]
+[ext_resource type="Texture2D" uid="uid://dr3emve38nx4p" path="res://Assets/Dog2/sombra.png" id="7_ch080"]
+[ext_resource type="Texture2D" uid="uid://ca3aueswphn5o" path="res://Assets/Player/dog.png" id="8_os6h4"]
+[ext_resource type="Texture2D" uid="uid://dq7gp814tjclu" path="res://Assets/Dog2/sombra2.png" id="9_0ckho"]
+[ext_resource type="Theme" uid="uid://xx0uarkxm11w" path="res://Common/Fonts/new_theme.tres" id="11_0ckho"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4muxt"]
+shader = ExtResource("5_rx11o")
+shader_parameter/speed = Vector2(0.1, 0.1)
+
+[sub_resource type="Animation" id="Animation_cc463"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Dogllabytitle:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(155, 217)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dogllabytitle:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ColorRect:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4muxt"]
+resource_name = "new_animation"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Dogllabytitle:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.3186401, 1),
+"update": 0,
+"values": [Vector2(155, 217), Vector2(155, 53)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dogllabytitle:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.25881636, 1),
+"update": 0,
+"values": [-0.2617994, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ColorRect:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_0ckho"]
+resource_name = "new_animation_2"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"next"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rx11o"]
+_data = {
+&"RESET": SubResource("Animation_cc463"),
+&"new_animation": SubResource("Animation_4muxt"),
+&"new_animation_2": SubResource("Animation_0ckho")
+}
+
+[node name="TitleScreen" type="Node2D" unique_id=1337382441]
+script = ExtResource("1_cc463")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=419615449]
+material = SubResource("ShaderMaterial_4muxt")
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 323.0
+offset_bottom = 183.0
+texture = ExtResource("6_pn4sl")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="ColorRect5" type="ColorRect" parent="." unique_id=1360371272]
+offset_left = -146.0
+offset_top = 21.0
+offset_right = 430.0
+offset_bottom = 98.0
+color = Color(0.13333334, 0.1254902, 0.20392157, 0.3882353)
+
+[node name="ColorRect6" type="ColorRect" parent="." unique_id=875095633]
+offset_left = -146.0
+offset_top = 13.0
+offset_right = 430.0
+offset_bottom = 90.0
+color = Color(0.13333334, 0.1254902, 0.20392157, 0.3882353)
+
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=191600866]
+offset_left = -125.0
+offset_top = 166.0
+offset_right = 451.0
+offset_bottom = 236.0
+color = Color(0.13333334, 0.1254902, 0.20392157, 0.3882353)
+
+[node name="Dogllabytitle" type="Sprite2D" parent="." unique_id=1479487037]
+position = Vector2(155, 217)
+texture = ExtResource("2_4muxt")
+
+[node name="Conductor" type="AudioStreamPlayer" parent="." unique_id=283987954]
+stream = ExtResource("3_rx11o")
+volume_db = -5.0
+script = ExtResource("4_pn4sl")
+bpm = 140.0
+metadata/_custom_type_script = "uid://bd41e3jtlafk2"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1147871425]
+libraries/ = SubResource("AnimationLibrary_rx11o")
+autoplay = &"RESET"
+
+[node name="Sombra" type="Sprite2D" parent="." unique_id=181886151]
+modulate = Color(1, 1, 1, 0.43137255)
+position = Vector2(91, 154)
+texture = ExtResource("7_ch080")
+
+[node name="Sombra2" type="Sprite2D" parent="." unique_id=142769588]
+modulate = Color(1, 1, 1, 0.43137255)
+position = Vector2(228, 152)
+texture = ExtResource("9_0ckho")
+
+[node name="Caramelo" type="Sprite2D" parent="." unique_id=890890980]
+position = Vector2(88, 159)
+texture = ExtResource("7_ao0oo")
+offset = Vector2(0, -28)
+
+[node name="Dog" type="Sprite2D" parent="." unique_id=596615339]
+position = Vector2(229, 154)
+texture = ExtResource("8_os6h4")
+offset = Vector2(0, -16)
+
+[node name="ScoreText" type="RichTextLabel" parent="." unique_id=1523050007]
+clip_contents = false
+offset_left = -65.0
+offset_top = 169.0
+offset_right = 207.0
+offset_bottom = 193.0
+theme = ExtResource("11_0ckho")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.13725491, 0.08235294, 0.2509804, 1)
+theme_override_constants/outline_size = 8
+bbcode_enabled = true
+text = "[center]A game by Gabriel Rizzi da Silva"
+
+[node name="ScoreText2" type="RichTextLabel" parent="." unique_id=576916717]
+clip_contents = false
+offset_left = 24.0
+offset_top = 96.0
+offset_right = 296.0
+offset_bottom = 120.0
+theme = ExtResource("11_0ckho")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.13725491, 0.08235294, 0.2509804, 1)
+theme_override_constants/outline_size = 8
+bbcode_enabled = true
+text = "[center][wave]Press Z to play!"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1630423651]
+modulate = Color(1, 1, 1, 0)
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 328.0
+offset_bottom = 184.0
+color = Color(0.13333334, 0.1254902, 0.20392157, 1)
+
+[connection signal="SongEnded" from="Conductor" to="." method="_on_conductor_song_ended"]

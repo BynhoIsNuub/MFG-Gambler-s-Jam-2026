@@ -29,6 +29,7 @@ signal BeatHit(key)
 signal DownHit(key)
 signal BeatLost
 signal PlayerMove
+signal NextKey
 
 signal PressedAKey(key)
 
@@ -67,7 +68,7 @@ var has_calibrated = false
 
 var crotchet : float = 0
 var skip_calibration = false
-
+var title_screen = true
 
 func _ready():
 	randomize()

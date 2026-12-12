@@ -1,5 +1,6 @@
 extends Node2D
 @onready var timer = $Timer
+@onready var sprite = $Sprite
 
 @onready var rects = [$Hp, $Hp2, $Hp3]
 const GAME_OVER = preload("uid://bcx7h7sa0a3ls")
@@ -50,11 +51,15 @@ func _process(delta):
 func _beat(beat_n):
 	if talk == true:
 		return
-		
+	
+	
 	scale = Vector2(1.3, .7)
 
 func player_move():
 	talk = true
+	
+	sprite.play("default")
+	sprite.play("bark")
 	
 	var p = ["Skew", "Scale"].pick_random()
 	
@@ -73,3 +78,7 @@ func player_move():
 
 func _on_timer_timeout():
 	talk = false
+
+
+func _on_sprite_animation_finished():
+	sprite.play("default")

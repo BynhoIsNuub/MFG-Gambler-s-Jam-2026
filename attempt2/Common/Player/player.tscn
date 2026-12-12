@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://c5yba2mudt6ce" path="res://Common/Player/player.gd" id="1_hyu67"]
 [ext_resource type="Texture2D" uid="uid://dq7gp814tjclu" path="res://Assets/Dog2/sombra2.png" id="2_48d1u"]
-[ext_resource type="Texture2D" uid="uid://ca3aueswphn5o" path="res://Assets/Player/dog.png" id="2_hyu67"]
+[ext_resource type="Texture2D" uid="uid://dxrn1gcqj3jka" path="res://Assets/Player/dog2.png" id="3_bq2v1"]
 [ext_resource type="Theme" uid="uid://dbkj0nqdwn3fh" path="res://Common/Fonts/DEFAULT_THEME.tres" id="3_ooag5"]
+[ext_resource type="Texture2D" uid="uid://xfxqd0t4n2pq" path="res://Assets/Player/dog1.png" id="4_dtb2p"]
 [ext_resource type="Theme" uid="uid://xx0uarkxm11w" path="res://Common/Fonts/new_theme.tres" id="4_dujjc"]
 [ext_resource type="Texture2D" uid="uid://d2div4gywc3a0" path="res://Assets/SongManager/hp.png" id="5_dujjc"]
 
@@ -11,7 +12,15 @@
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_hyu67")
+"texture": ExtResource("3_bq2v1")
+}],
+"loop": 0,
+"name": &"bark",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_dtb2p")
 }],
 "loop": 1,
 "name": &"default",
@@ -23,12 +32,14 @@ script = ExtResource("1_hyu67")
 
 [node name="Sombra2" type="Sprite2D" parent="." unique_id=1594132226]
 modulate = Color(1, 1, 1, 0.2901961)
-position = Vector2(-2, -6)
+position = Vector2(-2, -4)
 texture = ExtResource("2_48d1u")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=2108468439]
-position = Vector2(-1, -19)
+position = Vector2(-1, -28)
 sprite_frames = SubResource("SpriteFrames_xrivr")
+animation = &"bark"
+autoplay = "default"
 
 [node name="SpamTEXT" type="RichTextLabel" parent="." unique_id=1572618487]
 clip_contents = false
@@ -73,4 +84,5 @@ texture = ExtResource("5_dujjc")
 position = Vector2(16, -48)
 texture = ExtResource("5_dujjc")
 
+[connection signal="animation_finished" from="Sprite" to="." method="_on_sprite_animation_finished"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

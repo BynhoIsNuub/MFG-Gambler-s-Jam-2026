@@ -342,9 +342,9 @@ text = "[center][rainbow freq=1 sat=.4 val=1]yipeee!"
 [node name="SpamTEXT3" type="RichTextLabel" parent="UI/Yipee" unique_id=1717357784]
 clip_contents = false
 layout_mode = 0
-offset_left = 55.0
+offset_left = 61.0
 offset_top = 107.0
-offset_right = 269.0
+offset_right = 275.0
 offset_bottom = 176.0
 theme = ExtResource("14_ldluh")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
@@ -352,7 +352,7 @@ theme_override_colors/font_outline_color = Color(0.13725491, 0.08235294, 0.25098
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/normal_font_size = 10
 bbcode_enabled = true
-text = "[center][rainbow freq=1 sat=.4 val=1]Press z to continue"
+text = "[center][rainbow freq=1 sat=.4 val=1]Press z to continue."
 
 [node name="SpamTEXT5" type="RichTextLabel" parent="UI/Yipee" unique_id=1849548233]
 clip_contents = false
@@ -465,24 +465,31 @@ one_shot = true
 
 [node name="Scratch1" type="AudioStreamPlayer" parent="Scratches" unique_id=458458510]
 stream = ExtResource("18_p5dwu")
+volume_db = -3.0
 
 [node name="Scratch2" type="AudioStreamPlayer" parent="Scratches" unique_id=1397238313]
 stream = ExtResource("19_54ily")
+volume_db = -3.0
 
 [node name="Scratch3" type="AudioStreamPlayer" parent="Scratches" unique_id=313519423]
 stream = ExtResource("20_ne568")
+volume_db = -3.0
 
 [node name="Scratch4" type="AudioStreamPlayer" parent="Scratches" unique_id=1472788283]
 stream = ExtResource("21_n6rft")
+volume_db = -3.0
 
 [node name="Scratch5" type="AudioStreamPlayer" parent="Scratches" unique_id=951261512]
 stream = ExtResource("22_meti4")
+volume_db = -3.0
 
 [node name="Scratch6" type="AudioStreamPlayer" parent="Scratches" unique_id=1453271782]
 stream = ExtResource("23_i5y8r")
+volume_db = -3.0
 
 [node name="Scratch7" type="AudioStreamPlayer" parent="Scratches" unique_id=103424202]
 stream = ExtResource("24_2qjwn")
+volume_db = -3.0
 
 [node name="Jingle" type="AudioStreamPlayer" parent="." unique_id=2018808135]
 stream = ExtResource("25_54ily")

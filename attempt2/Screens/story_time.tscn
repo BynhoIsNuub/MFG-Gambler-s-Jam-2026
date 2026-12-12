@@ -1,0 +1,258 @@
+[gd_scene format=3 uid="uid://lg8h7jtdmg13"]
+
+[ext_resource type="Shader" uid="uid://b3f0lstn4sjqj" path="res://Assets/Shaders/UIShaderScroll.gdshader" id="1_0jogr"]
+[ext_resource type="Script" uid="uid://cc2ewhogkqjaf" path="res://Screens/story_time.gd" id="1_vqegy"]
+[ext_resource type="Texture2D" uid="uid://b6hc415e6s65b" path="res://Common/Conductor/Assets/Calibrator/placeholderyellow.png" id="2_6dpp6"]
+[ext_resource type="Theme" uid="uid://xx0uarkxm11w" path="res://Common/Fonts/new_theme.tres" id="3_lhlxf"]
+[ext_resource type="Texture2D" uid="uid://ca3aueswphn5o" path="res://Assets/Player/dog.png" id="4_vqegy"]
+[ext_resource type="Texture2D" uid="uid://d2dda8fkgvgfw" path="res://Common/Conductor/Assets/Calibrator/circle.png" id="5_3uyy4"]
+[ext_resource type="Theme" uid="uid://dbkj0nqdwn3fh" path="res://Common/Fonts/DEFAULT_THEME.tres" id="5_hlsqr"]
+[ext_resource type="Texture2D" uid="uid://bbxi3tpllf02a" path="res://Assets/ligh2t.png" id="5_l63sn"]
+[ext_resource type="Texture2D" uid="uid://dq7gp814tjclu" path="res://Assets/Dog2/sombra2.png" id="6_hlsqr"]
+[ext_resource type="AudioStream" uid="uid://deuj0vbo0o8jl" path="res://Soundtrack/Music/StoryTime.ogg" id="6_l63sn"]
+[ext_resource type="Script" uid="uid://bd41e3jtlafk2" path="res://Common/Conductor/conductor.gd" id="7_hlsqr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4plal"]
+shader = ExtResource("1_0jogr")
+shader_parameter/speed = Vector2(-0.2, -0.2)
+
+[sub_resource type="Animation" id="Animation_3uyy4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.13333334, 0.1254902, 0.20392157, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationPlayer/ColorRect:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_vqegy"]
+resource_name = "new_animation"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.13333334, 0.1254902, 0.20392157, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationPlayer/ColorRect:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3uyy4"]
+_data = {
+&"RESET": SubResource("Animation_3uyy4"),
+&"new_animation": SubResource("Animation_vqegy")
+}
+
+[node name="StoryTime" type="Node2D" unique_id=1830654509]
+script = ExtResource("1_vqegy")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1881967128]
+material = SubResource("ShaderMaterial_4plal")
+offset_right = 320.0
+offset_bottom = 180.0
+texture = ExtResource("2_6dpp6")
+stretch_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=264758932]
+offset_right = 320.0
+offset_bottom = 184.0
+color = Color(0.13333334, 0.1254902, 0.20392157, 0.8862745)
+
+[node name="One" type="Node2D" parent="." unique_id=1368510752]
+
+[node name="SpamTEXT2" type="RichTextLabel" parent="One" unique_id=996783107]
+clip_contents = false
+offset_left = -24.0
+offset_top = 24.0
+offset_right = 248.0
+offset_bottom = 108.0
+theme = ExtResource("3_lhlxf")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.13725491, 0.08235294, 0.2509804, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 8
+bbcode_enabled = true
+text = "[center][wave]Have you ever imagined yourself as a dog?"
+
+[node name="Two" type="Node2D" parent="." unique_id=740763951]
+visible = false
+
+[node name="SpamTEXT3" type="RichTextLabel" parent="Two" unique_id=1754413748]
+clip_contents = false
+offset_left = -25.0
+offset_top = 24.0
+offset_right = 247.0
+offset_bottom = 108.0
+theme = ExtResource("3_lhlxf")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.13725491, 0.08235294, 0.2509804, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 8
+bbcode_enabled = true
+text = "[center]Things aren't that easy for them, [wave]nooo. . ."
+
+[node name="SpamTEXT4" type="RichTextLabel" parent="Two" unique_id=1197672527]
+clip_contents = false
+offset_left = -54.0
+offset_top = 48.0
+offset_right = 218.0
+offset_bottom = 132.0
+theme = ExtResource("3_lhlxf")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.13725491, 0.08235294, 0.2509804, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 8
+bbcode_enabled = true
+text = "[center]They, too, have to deal with "
+
+[node name="SpamTEXT5" type="RichTextLabel" parent="Two" unique_id=896033867]
+clip_contents = false
+offset_left = 56.0
+offset_top = 44.0
+offset_right = 328.0
+offset_bottom = 128.0
+theme = ExtResource("5_hlsqr")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.13725491, 0.08235294, 0.2509804, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = "[center][wave]bureaucracy!"
+
+[node name="Three" type="Node2D" parent="." unique_id=1376199299]
+visible = false
+
+[node name="SpamTEXT3" type="RichTextLabel" parent="Three" unique_id=911682193]
+clip_contents = false
+offset_left = 17.0
+offset_top = 24.0
+offset_right = 257.0
+offset_bottom = 108.0
+theme = ExtResource("3_lhlxf")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.13725491, 0.08235294, 0.2509804, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 8
+bbcode_enabled = true
+text = "And this little guy wants his patroling license so he can freely search the trash!"
+
+[node name="Ligh2t" type="Sprite2D" parent="Three" unique_id=617173576]
+modulate = Color(1, 1, 1, 0.43137255)
+position = Vector2(264, 79)
+texture = ExtResource("5_l63sn")
+
+[node name="Sombra2" type="Sprite2D" parent="Three" unique_id=2122921669]
+modulate = Color(1, 1, 1, 0.43137255)
+position = Vector2(264, 151)
+texture = ExtResource("6_hlsqr")
+
+[node name="Dog" type="Sprite2D" parent="Three" unique_id=1756992891]
+position = Vector2(264, 136)
+texture = ExtResource("4_vqegy")
+flip_h = true
+
+[node name="Circle" type="Sprite2D" parent="Three" unique_id=1101846773]
+position = Vector2(267, 132)
+texture = ExtResource("5_3uyy4")
+
+[node name="Four" type="Node2D" parent="." unique_id=241979566]
+visible = false
+
+[node name="Ligh2t" type="Sprite2D" parent="Four" unique_id=714143182]
+modulate = Color(1, 1, 1, 0.43137255)
+position = Vector2(264, 79)
+texture = ExtResource("5_l63sn")
+
+[node name="Sombra2" type="Sprite2D" parent="Four" unique_id=141616951]
+modulate = Color(1, 1, 1, 0.43137255)
+position = Vector2(264, 151)
+texture = ExtResource("6_hlsqr")
+
+[node name="Dog" type="Sprite2D" parent="Four" unique_id=167290779]
+position = Vector2(264, 136)
+texture = ExtResource("4_vqegy")
+flip_h = true
+
+[node name="Circle" type="Sprite2D" parent="Four" unique_id=898896210]
+position = Vector2(267, 132)
+texture = ExtResource("5_3uyy4")
+
+[node name="SpamTEXT3" type="RichTextLabel" parent="Four" unique_id=1543010560]
+clip_contents = false
+offset_left = 18.0
+offset_top = 24.0
+offset_right = 258.0
+offset_bottom = 108.0
+theme = ExtResource("3_lhlxf")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.13725491, 0.08235294, 0.2509804, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 8
+bbcode_enabled = true
+text = "Can you help him out with the test?
+He will be forever greatfull!"
+
+[node name="Conductor" type="AudioStreamPlayer" parent="." unique_id=1524151484]
+stream = ExtResource("6_l63sn")
+script = ExtResource("7_hlsqr")
+bpm = 90.0
+metadata/_custom_type_script = "uid://bd41e3jtlafk2"
+
+[node name="ScoreText2" type="RichTextLabel" parent="." unique_id=1009226347]
+clip_contents = false
+offset_left = 24.0
+offset_top = 155.0
+offset_right = 296.0
+offset_bottom = 179.0
+theme = ExtResource("3_lhlxf")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.13725491, 0.08235294, 0.2509804, 1)
+theme_override_constants/outline_size = 8
+bbcode_enabled = true
+text = "[center]Press Z to continue"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1447475049]
+libraries/ = SubResource("AnimationLibrary_3uyy4")
+
+[node name="ColorRect" type="ColorRect" parent="AnimationPlayer" unique_id=70655201]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 328.0
+offset_bottom = 184.0
+color = Color(0.13333334, 0.1254902, 0.20392157, 1)
+metadata/_edit_lock_ = true
+
+[connection signal="finished" from="Conductor" to="." method="_on_conductor_finished"]

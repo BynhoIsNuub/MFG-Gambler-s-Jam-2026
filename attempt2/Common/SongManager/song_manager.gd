@@ -4,7 +4,7 @@ const CHECKPOINTPARTICLE = preload("uid://dtao020kyew3w")
 const NOTE_CLASS = preload("uid://pjb7c0bfug7t")
 const PATROL_SCREEN = preload("uid://ilks7hy148jk")
 
-@export var play_beat = 160
+@export var play_beat = 0
 @onready var caramelo = $Caramelo
 @export var beaten_the_game = false
 
@@ -222,11 +222,16 @@ func _ready():
 	Global.InputDownBeat.connect(input_down_beat)
 	Global.RealCrotchet.connect(real_beat)
 	ui.hide()
+	
+	
 
 func _process(delta):
 	
 	if conductor.playing == false and beaten_the_game == true:
 		if Input.is_action_just_pressed("confirm_key"):
+			
+			main.game_camera.position = main.default_camera_pos
+			main.camera_move_to = main.default_camera_pos
 			
 			var v = PATROL_SCREEN.instantiate()
 			get_parent().add_child(v)
@@ -250,6 +255,8 @@ func _process(delta):
 	scrolling_line.position.x -= 16/Global.crotchet*delta
 
 func _start_song():
+	
+	
 	if Global.checkpoint_beat == 0:
 		conductor.play_from_beat(play_beat)
 		

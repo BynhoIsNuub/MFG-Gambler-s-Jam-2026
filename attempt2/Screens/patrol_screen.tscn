@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b33jlsj0xun48" path="res://Assets/Drawings/patrolinglicense2.png" id="2_toy50"]
 [ext_resource type="Texture2D" uid="uid://ps4pfwcxap80" path="res://Assets/Drawings/patrolinglicense3.png" id="3_cbul5"]
 [ext_resource type="Theme" uid="uid://xx0uarkxm11w" path="res://Common/Fonts/new_theme.tres" id="4_runxo"]
+[ext_resource type="AudioStream" uid="uid://bor7ar7ulyn67" path="res://Soundtrack/Music/WinJingle.ogg" id="6_cbul5"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_uqcf1"]
 animations = [{
@@ -37,6 +38,18 @@ tracks/0/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioStreamPlayer:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_41lc8"]
 resource_name = "new_animation"
@@ -47,10 +60,22 @@ tracks/0/path = NodePath("ColorRect:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.13333334, 0.2),
+"times": PackedFloat32Array(0.13333334, 0.4),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioStreamPlayer:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.13333334),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_v7e3b"]
@@ -118,3 +143,7 @@ autoplay = &"new_animation"
 offset_right = 320.0
 offset_bottom = 176.0
 color = Color(0.13333334, 0.1254902, 0.20392157, 1)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1792131883]
+stream = ExtResource("6_cbul5")
+volume_db = -5.0
